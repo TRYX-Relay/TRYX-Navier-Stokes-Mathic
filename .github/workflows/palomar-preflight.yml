@@ -1,0 +1,18 @@
+name: Palomar repair full preflight
+on:
+  push:
+    branches: [palomar-repair-20261207]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: nsrepair1207
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path": "verification/ns-mathic-v72", "comparator_config_path": "verification/ns-mathic-v72/comparator.json", "formalization_metadata_path": "verification/ns-mathic-v72/formalization.yaml", "authorization_relationship": "I am a responsible author or maintainer"}'

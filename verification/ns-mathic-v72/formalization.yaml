@@ -1,31 +1,67 @@
-version: "v0.4"
-project:
-  name: "Navier-Stokes MATHIC v7.2"
-  description: "Standalone submission snapshot of the complete Navier-Stokes MATHIC v7.2 Lean project: finite algebraic identities, conditional estimates and fixture replay. Other historical and v7.3 projects remain in the source revision, outside this entry." 
-  license: "CC-BY-NC-4.0"
-  authors:
-    - "Virgil Lee Gattenby"
-  responsible_maintainers:
-    - "Virgil Lee Gattenby"
-classification:
-  arxiv: ["math.AP"]
-sources:
-  - title: "Navier-Stokes MATHIC v7.2"
-    type: paper
-    relationship: formalizes
-    authors:
-      - "Virgil Lee Gattenby"
-status:
-  scope: >-
-    Thirteen declarations selected by comparator.json cover finite algebraic
-    identities, conditional estimates and fixture replay. Scale-uniform
-    depletion, unconditional UAC, continuum passage and global three-dimensional
-    regularity remain open in this formalization.
-automation:
-  methods:
-    - method: agent
-      models: ["ChatGPT"]
-      framework: "TRYX MATHIC"
-review:
-  status: "self-assessed"
-  notes: "Fresh Palomar verification pending."
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Navier-Stokes MATHIC v7.2",
+    "description": "Finite real-accounting identities, projection neutrality under hypotheses, finite positive-load bounds, algebraic consequences of assumed Uniform Action Control, a scalar estimate under separately assumed Young and depletion bounds, and one fixed numerical fixture. No PDE regularity or unconditional UAC is established.",
+    "authors": [
+      "Virgil Lee Gattenby"
+    ],
+    "responsible_maintainers": [
+      "Virgil Lee Gattenby"
+    ],
+    "license": "CC-BY-NC-4.0"
+  },
+  "classification": {
+    "arxiv": [
+      "math.AP"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Navier-Stokes MATHIC v7.2 \u2014 locked MATHIC score (not the ANEA publication)",
+      "authors": [
+        "Virgil Lee Gattenby"
+      ],
+      "type": "mathematical score",
+      "location": "https://github.com/TRYX-Relay/TRYX-Navier-Stokes-Mathic/blob/c9a3396e55f4c67b04944bb2738971f3e29b8083/review/Mathic/Navier_Stokes_Mathic_v7_2.PAPER_SYNC.LOCKED.md",
+      "relationship": "adapts",
+      "note": "Partial formalization only. The selected theorem statements and explicit assumptions determine the verified scope; the entire source is not certified."
+    }
+  ],
+  "related_formalizations": [
+    {
+      "id": "https://github.com/TRYX-Relay/TRYX-Navier-Stokes-Mathic/blob/c9a3396e55f4c67b04944bb2738971f3e29b8083/verification/ns-mathic-v72",
+      "relationship": "builds-on",
+      "note": "Preserved proof development at the repair base commit. This repair changes submission metadata and documentation, not theorem bodies."
+    },
+    {
+      "id": "https://github.com/TRYX-Relay/TRYX-Navier-Stokes-Mathic/blob/c9a3396e55f4c67b04944bb2738971f3e29b8083/publications/navier-stokes-v6/MANUSCRIPT.md",
+      "relationship": "builds-on",
+      "note": "The v6 manuscript documents earlier Lean/nanoda proofs of One-Tension accounting and the fixed atomic remainder. The v7.2 account reuses this accounting lineage and adds the selected projection, signed-stretching, positive-load and conditional scalar statements; no priority or novelty claim is made for the elementary identities."
+    }
+  ],
+  "status": {
+    "scope": "Finite real-accounting identities, projection neutrality under hypotheses, finite positive-load bounds, algebraic consequences of assumed Uniform Action Control, a scalar estimate under separately assumed Young and depletion bounds, and one fixed numerical fixture. No PDE regularity or unconditional UAC is established. Exactly 13 declarations are selected in verification/ns-mathic-v72/comparator.json. theta_identity and theta_factorization are algebraic quotient identities under nonzero denominators, not positivity or integral-identification theorems. r2_conditional_bridge retains a*nu as its coefficient, assumes hYoung, and uses Lean totalized division. It does not establish the advertised analytic R2-to-UAC implication."
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "ChatGPT; exact historical model versions not established"
+        ],
+        "framework": "TRYX MATHIC",
+        "tool_setup": "AI-assisted proof development and submission preparation using Lean, Mathlib and Comparator.",
+        "prompting_notes": "Historical prompts, exact division of author and AI proof-writing, and costs are not completely recorded."
+      }
+    ],
+    "notes": "Virgil Lee Gattenby is the author and maintainer. The present agent repair inspected committed theorem statements, configuration, provenance and retained verification records. It does not constitute independent human review."
+  },
+  "review": {
+    "status": "agent-reviewed",
+    "notes": "Submission metadata and claim boundaries inspected against committed sources on 2026-12-07; fresh mechanical verification of the repair commit is pending. Historical receipts remain evidence only for their recorded versions. Palomar mechanically accepted submitted commit 9b8e4af44af78d20c214223abfad6b7f047a08bf (run 46099641360), but its automated editorial review withheld registration. This repair does not resolve its research-interest objection."
+  },
+  "fidelity": {
+    "divergences": "Finite real-accounting identities, projection neutrality under hypotheses, finite positive-load bounds, algebraic consequences of assumed Uniform Action Control, a scalar estimate under separately assumed Young and depletion bounds, and one fixed numerical fixture. No PDE regularity or unconditional UAC is established. Exactly 13 declarations are selected in verification/ns-mathic-v72/comparator.json. theta_identity and theta_factorization are algebraic quotient identities under nonzero denominators, not positivity or integral-identification theorems. r2_conditional_bridge retains a*nu as its coefficient, assumes hYoung, and uses Lean totalized division. It does not establish the advertised analytic R2-to-UAC implication."
+  }
+}

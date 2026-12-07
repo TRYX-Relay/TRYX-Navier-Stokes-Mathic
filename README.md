@@ -28,17 +28,16 @@ The clean archive contains 19 byte-verified source files plus its package README
 
 ## Reproduce the Lean review
 
-Extract the clean archive and enter its `NS_ANEA_LEAN_REVIEW_261005` folder, or clone this repository. With Lean/Elan installed, run:
+For the current pinned submission, clone this branch. With Lean/Elan installed, run:
 
 ```sh
 cd verification/ns-mathic-v72
-lake update
 lake exe cache get
 lake build
 lake env lean NavierStokesMathicV72.lean
 ```
 
-The project selects Lean 4.19.0 and Mathlib v4.19.0. The historical receipt records Mathlib revision `c44e0c8ee63ca166450922a373c7409c5d26b00b`. No `lake-manifest.json` is committed for this target; retain the generated dependency manifest and exact source commit when recording a new run. Dependency retrieval requires network access.
+The current snapshot pins Lean 4.35.0-rc2 and commits `lake-manifest.json`; retain that manifest rather than running `lake update`. The October reviewer archive and September kernel receipt are historical and describe their own environments. They do not replace the current pinned build.
 
 ## Verification scope
 
@@ -47,7 +46,7 @@ The historical receipt records a successful build and aggregate kernel load, wit
 - V4 finite scalar ledger and signed stretching decomposition.
 - One-Tension exact accounting and projection neutrality under explicit hypotheses.
 - R1 finite positive-observable domination.
-- R2 finite identities, factorization and conditional R2-to-UAC bridge.
+- R2 algebraic quotient identities and a scalar estimate under separately assumed Young and depletion bounds.
 - Conditional UAC differential-inequality bridge.
 - Atomic fixture and exact 35-row corridor replay.
 
@@ -70,3 +69,7 @@ The [v6 reproduction package](publications/navier-stokes-v6/), [original reviewe
 ## Review and provenance
 
 For a reproducible finding, identify the source commit, theorem or file, toolchain and dependency revisions, command, input and observed output. Distinguish algebraic correctness, finite replay and conditional bridges from the remaining analytic obligations. Artifact locks preserve bytes; they do not expand mathematical claims.
+
+## Repaired submission scope
+
+See [statement alignment](PALOMAR_STATEMENT_ALIGNMENT.md) for the exact quotient domains, totalized division and missing coefficient relationship. The submitted source is the locked MATHIC score, not the separate ANEA publication. The earlier v6 accounting formalization is recorded in the metadata as an antecedent. Palomar’s automated research-interest objection remains unresolved; no new research contribution is claimed by this documentation repair.
